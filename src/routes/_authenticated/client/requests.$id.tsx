@@ -1,11 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { PageHeader, Empty } from "@/components/app/common";
+import { RequestDetail } from "@/components/app/RequestDetail";
 
 export const Route = createFileRoute("/_authenticated/client/requests/$id")({
-  component: () => (
-    <div>
-      <PageHeader title="Service request" />
-      <Empty title="This page is not built yet." />
-    </div>
-  ),
+  head: () => ({ meta: [{ title: "Request — Company Manager" }] }),
+  component: Page,
 });
+
+function Page() {
+  const { id } = Route.useParams();
+  return <RequestDetail id={id} role="client" />;
+}

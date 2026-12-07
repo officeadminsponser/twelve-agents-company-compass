@@ -56,7 +56,7 @@ export function RequestDetail({ id, role }: { id: string; role: AppRole }) {
   });
 
   const act = useMutation({
-    mutationFn: async (fn: () => Promise<unknown>) => { const res = (await fn()) as { error?: unknown } | undefined; if (res && res.error) throw res.error; },
+    mutationFn: async (fn: () => PromiseLike<unknown>) => { const res = (await fn()) as { error?: unknown } | undefined; if (res && res.error) throw res.error; },
     onSuccess: () => { toast.success("Saved"); refresh(); },
     onError: (e) => toast.error(errMsg(e)),
   });
@@ -114,7 +114,7 @@ export function RequestDetail({ id, role }: { id: string; role: AppRole }) {
 }
 
 type Req = { id: string; status: RequestStatus; assigned_vendor_id: string | null; vendor_fee: number | null; client_id: string; progress: number; sla_due: string | null; priority: string; admin_notes: string | null; services: { base_price: number } | null };
-type Act = (fn: () => Promise<unknown>) => void;
+type Act = (fn: () => PromiseLike<unknown>) => void;
 
 function AdminActions({ r, act }: { r: Req; act: Act }) {
   const [status, setStatus] = useState<RequestStatus>(r.status);
